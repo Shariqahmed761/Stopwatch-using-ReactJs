@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer utilities {
+  .bg-dark-radial {
+    background: radial-gradient(ellipse at 60% 0%, #1a1f35 0%, #0d0f1a 60%, #060810 100%);
+  }
+  .bg-light-radial {
+    background: radial-gradient(ellipse at 60% 0%, #e8f0ff 0%, #f0f4ff 50%, #f8f9ff 100%);
+  }
+  .card-dark {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .card-light {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 32px 80px rgba(100,130,200,0.15), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+  .digit-dark {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 4px 20px rgba(0,0,0,0.5), 0 0 40px rgba(99,179,237,0.06);
+  }
+  .digit-light {
+    background: rgba(240, 245, 255, 0.7);
+    border: 1px solid rgba(180, 200, 240, 0.4);
+    box-shadow: inset 0 4px 20px rgba(100,130,200,0.08), 0 0 40px rgba(99,130,230,0.04);
+  }
+  .footer-dark {
+    background: rgba(99, 179, 237, 0.04);
+    border-top: 1px solid rgba(99, 179, 237, 0.12);
+  }
+  .footer-light {
+    background: rgba(37, 99, 235, 0.03);
+    border-top: 1px solid rgba(37, 99, 235, 0.1);
+  }
+  .lap-row-dark {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .lap-row-light {
+    background: rgba(0, 0, 0, 0.025);
+    border: 1px solid rgba(180, 200, 240, 0.4);
+  }
+  .toggle-dark {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .toggle-light {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  .ring-glow-dark {
+    filter: drop-shadow(0 0 8px rgba(74, 144, 217, 0.3));
+  }
+  .ring-glow-light {
+    filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.2));
+  }
+  .backdrop-card {
+    backdrop-filter: blur(40px) saturate(150%);
+  }
+  .backdrop-btn {
+    backdrop-filter: blur(8px);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+@keyframes flipIn {
+  0% { transform: rotateX(-15deg) scale(0.96); }
+  100% { transform: rotateX(0deg) scale(1); }
+}
+.animate-heartbeat { animation: heartbeat 1.8s ease-in-out infinite; }
+.animate-flip { animation: flipIn 0.12s ease-in-out; }
