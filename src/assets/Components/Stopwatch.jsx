@@ -1,32 +1,37 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 
-function pad(n) { return String(n).padStart(2, "0"); }
+function pad(n) {
+  return String(n).padStart(2, "0");
+}
 
 function formatTime(ms) {
   const totalSec = Math.floor(ms / 1000);
-  const hr  = Math.floor(totalSec / 3600);
+  const hr = Math.floor(totalSec / 3600);
   const min = Math.floor((totalSec % 3600) / 60);
   const sec = totalSec % 60;
-  const cs  = Math.floor((ms % 1000) / 10);
+  const cs = Math.floor((ms % 1000) / 10);
   return { hr, min, sec, cs };
 }
 
 /* ── Button config ── */
 const btnCfg = {
   start: {
-    dark:  "border-green-500/40 text-green-400 hover:bg-green-500/15 hover:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
-    light: "border-green-600/35 text-green-700 hover:bg-green-600/10 hover:shadow-[0_0_20px_rgba(22,163,74,0.15)]",
+    dark: "border-green-500/40 text-green-400 hover:bg-green-500/15 hover:shadow-[0_0_20px_rgba(34,197,94,0.25)]",
+    light:
+      "border-green-600/35 text-green-700 hover:bg-green-600/10 hover:shadow-[0_0_20px_rgba(22,163,74,0.15)]",
   },
   stop: {
-    dark:  "border-red-500/40 text-red-400 hover:bg-red-500/15 hover:shadow-[0_0_20px_rgba(239,68,68,0.25)]",
-    light: "border-red-600/35 text-red-600 hover:bg-red-600/10 hover:shadow-[0_0_20px_rgba(220,38,38,0.15)]",
+    dark: "border-red-500/40 text-red-400 hover:bg-red-500/15 hover:shadow-[0_0_20px_rgba(239,68,68,0.25)]",
+    light:
+      "border-red-600/35 text-red-600 hover:bg-red-600/10 hover:shadow-[0_0_20px_rgba(220,38,38,0.15)]",
   },
   lap: {
-    dark:  "border-purple-500/40 text-purple-400 hover:bg-purple-500/15 hover:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
-    light: "border-purple-700/35 text-purple-700 hover:bg-purple-700/10 hover:shadow-[0_0_20px_rgba(126,34,206,0.15)]",
+    dark: "border-purple-500/40 text-purple-400 hover:bg-purple-500/15 hover:shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+    light:
+      "border-purple-700/35 text-purple-700 hover:bg-purple-700/10 hover:shadow-[0_0_20px_rgba(126,34,206,0.15)]",
   },
   reset: {
-    dark:  "border-slate-400/25 text-slate-400 hover:bg-slate-400/10",
+    dark: "border-slate-400/25 text-slate-400 hover:bg-slate-400/10",
     light: "border-slate-400/20 text-slate-500 hover:bg-slate-400/10",
   },
 };
@@ -59,7 +64,10 @@ function Digit({ value, label, dark }) {
   useEffect(() => {
     if (value !== prev) {
       setFlip(true);
-      const id = setTimeout(() => { setPrev(value); setFlip(false); }, 120);
+      const id = setTimeout(() => {
+        setPrev(value);
+        setFlip(false);
+      }, 120);
       return () => clearTimeout(id);
     }
   }, [value, prev]);
@@ -74,7 +82,9 @@ function Digit({ value, label, dark }) {
           "transition-transform duration-[120ms] ease-in-out select-none",
         ].join(" ")}
         style={{
-          transform: flip ? "rotateX(-15deg) scale(0.96)" : "rotateX(0deg) scale(1)",
+          transform: flip
+            ? "rotateX(-15deg) scale(0.96)"
+            : "rotateX(0deg) scale(1)",
           perspective: "400px",
           fontSize: "clamp(28px, 7vw, 52px)",
           fontWeight: 700,
@@ -100,8 +110,11 @@ function Digit({ value, label, dark }) {
 function Colon({ dark, running }) {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
-    if (!running) { setVisible(true); return; }
-    const id = setInterval(() => setVisible(v => !v), 500);
+    if (!running) {
+      setVisible(true);
+      return;
+    }
+    const id = setInterval(() => setVisible((v) => !v), 500);
     return () => clearInterval(id);
   }, [running]);
 
@@ -136,9 +149,8 @@ function Footer({ dark }) {
           dark ? "text-slate-400/55" : "text-indigo-900/50",
         ].join(" ")}
       >
-        <span>Made with by</span>
-      
-        
+        <span>Made by</span>
+
         <span
           className={[
             "font-semibold tracking-tight",
@@ -148,8 +160,7 @@ function Footer({ dark }) {
           Shariq Ahmed
         </span>
       </div>
-
-  * 
+      *
       <div className="flex items-center gap-1">
         <span
           className={[
@@ -170,8 +181,6 @@ function Footer({ dark }) {
           ].join(" ")}
         />
       </div>
-
-      
       <div
         className={[
           "flex items-center text-[12px] tracking-widest font-sans",
@@ -214,8 +223,8 @@ export default function Stopwatch() {
   const [running, setRunning] = useState(false);
   const [laps, setLaps] = useState([]);
   const startRef = useRef(null);
-  const baseRef  = useRef(0);
-  const rafRef   = useRef(null);
+  const baseRef = useRef(0);
+  const rafRef = useRef(null);
 
   const { hr, min, sec, cs } = formatTime(elapsed);
 
@@ -245,16 +254,19 @@ export default function Stopwatch() {
   };
   const lap = () => {
     if (!running) return;
-    setLaps(prev => [{ id: Date.now(), time: elapsed, n: prev.length + 1 }, ...prev]);
+    setLaps((prev) => [
+      { id: Date.now(), time: elapsed, n: prev.length + 1 },
+      ...prev,
+    ]);
   };
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
-  const progress      = ((elapsed % 60000) / 60000) * 100;
+  const progress = ((elapsed % 60000) / 60000) * 100;
   const circumference = 2 * Math.PI * 110;
 
   const accentColor = dark ? "#4a90d9" : "#2563eb";
-  const ringColor   = dark ? "rgba(99,179,237,0.15)" : "rgba(37,99,235,0.12)";
+  const ringColor = dark ? "rgba(99,179,237,0.15)" : "rgba(37,99,235,0.12)";
 
   return (
     <div
@@ -291,36 +303,48 @@ export default function Stopwatch() {
           </div>
 
           <button
-            onClick={() => setDark(d => !d)}
+            onClick={() => setDark((d) => !d)}
             aria-label="Toggle dark/light mode"
             className={[
               "w-10 h-10 rounded-xl flex items-center justify-center text-lg",
               "transition-all duration-200",
-              dark ? "toggle-dark text-slate-200" : "toggle-light text-indigo-950",
+              dark
+                ? "toggle-dark text-slate-200"
+                : "toggle-light text-indigo-950",
             ].join(" ")}
           >
             {dark ? "☀️" : "🌙"}
           </button>
         </div>
 
-        
         <div className="flex justify-center px-7 pt-7 pb-5">
           <div className="relative w-[260px] h-[260px]">
-            <svg
-              width="260"
-              height="260"
-              className="absolute top-0 left-0"
-            >
-              <circle cx="130" cy="130" r="110" fill="none" stroke={ringColor} strokeWidth="2" />
+            <svg width="260" height="260" className="absolute top-0 left-0">
               <circle
-                cx="130" cy="130" r="110" fill="none"
-                stroke={accentColor} strokeWidth="3"
+                cx="130"
+                cy="130"
+                r="110"
+                fill="none"
+                stroke={ringColor}
+                strokeWidth="2"
+              />
+              <circle
+                cx="130"
+                cy="130"
+                r="110"
+                fill="none"
+                stroke={accentColor}
+                strokeWidth="3"
                 strokeDasharray={circumference}
                 strokeDashoffset={circumference * (1 - progress / 100)}
                 strokeLinecap="round"
                 transform="rotate(-90 130 130)"
                 className={dark ? "ring-glow-dark" : "ring-glow-light"}
-                style={{ transition: running ? "stroke-dashoffset 0.1s linear" : "stroke-dashoffset 0.4s ease" }}
+                style={{
+                  transition: running
+                    ? "stroke-dashoffset 0.1s linear"
+                    : "stroke-dashoffset 0.4s ease",
+                }}
               />
             </svg>
 
@@ -336,28 +360,55 @@ export default function Stopwatch() {
                 <Colon dark={dark} running={running} />
                 <Digit value={sec} label="sec" dark={dark} />
                 <Colon dark={dark} running={running} />
-                <Digit value={cs}  label="cs"  dark={dark} />
+                <Digit value={cs} label="cs" dark={dark} />
               </div>
             </div>
           </div>
         </div>
 
-        
         <div className="flex justify-center flex-wrap gap-3 sm:gap-4 px-5 pb-6">
-          {!running
-            ? <ActionButton label="Start" icon="▶" styleKey="start" mode={dark ? "dark" : "light"} onClick={start} />
-            : <ActionButton label="Pause" icon="⏸" styleKey="stop"  mode={dark ? "dark" : "light"} onClick={stop}  />
-          }
-          <ActionButton label="Lap"   icon="⏱" styleKey="lap"   mode={dark ? "dark" : "light"} onClick={lap}   disabled={!running} />
-          <ActionButton label="Reset" icon="↺" styleKey="reset" mode={dark ? "dark" : "light"} onClick={reset} disabled={running} />
+          {!running ? (
+            <ActionButton
+              label="Start"
+              icon="▶"
+              styleKey="start"
+              mode={dark ? "dark" : "light"}
+              onClick={start}
+            />
+          ) : (
+            <ActionButton
+              label="Pause"
+              icon="⏸"
+              styleKey="stop"
+              mode={dark ? "dark" : "light"}
+              onClick={stop}
+            />
+          )}
+          <ActionButton
+            label="Lap"
+            icon="⏱"
+            styleKey="lap"
+            mode={dark ? "dark" : "light"}
+            onClick={lap}
+            disabled={!running}
+          />
+          <ActionButton
+            label="Reset"
+            icon="↺"
+            styleKey="reset"
+            mode={dark ? "dark" : "light"}
+            onClick={reset}
+            disabled={running}
+          />
         </div>
 
-        
         {laps.length > 0 && (
           <div
             className={[
               "max-h-[220px] overflow-y-auto px-5 pt-4 pb-5",
-              dark ? "border-t border-white/[0.08]" : "border-t border-white/90",
+              dark
+                ? "border-t border-white/[0.08]"
+                : "border-t border-white/90",
             ].join(" ")}
           >
             <p
@@ -370,12 +421,25 @@ export default function Stopwatch() {
             </p>
 
             {laps.map((l, i) => {
-              const prev  = laps[i + 1];
+              const prev = laps[i + 1];
               const split = prev ? l.time - prev.time : l.time;
               const { hr: lh, min: lm, sec: ls, cs: lc } = formatTime(l.time);
               const { hr: sh, min: sm, sec: ss, cs: sc } = formatTime(split);
-              const isBest  = split === Math.min(...laps.map((x, j) => laps[j + 1] ? x.time - laps[j + 1].time : x.time));
-              const isWorst = laps.length > 1 && split === Math.max(...laps.map((x, j) => laps[j + 1] ? x.time - laps[j + 1].time : x.time));
+              const isBest =
+                split ===
+                Math.min(
+                  ...laps.map((x, j) =>
+                    laps[j + 1] ? x.time - laps[j + 1].time : x.time,
+                  ),
+                );
+              const isWorst =
+                laps.length > 1 &&
+                split ===
+                  Math.max(
+                    ...laps.map((x, j) =>
+                      laps[j + 1] ? x.time - laps[j + 1].time : x.time,
+                    ),
+                  );
 
               return (
                 <div
@@ -385,19 +449,41 @@ export default function Stopwatch() {
                     dark ? "lap-row-dark" : "lap-row-light",
                   ].join(" ")}
                 >
-                  <span className={["text-[13px] min-w-[50px]", dark ? "text-slate-400/60" : "text-indigo-900/50"].join(" ")}>
-                    {isBest && laps.length > 1 ? "🏆" : isWorst ? "🐢" : `#${l.n}`}
+                  <span
+                    className={[
+                      "text-[13px] min-w-[50px]",
+                      dark ? "text-slate-400/60" : "text-indigo-900/50",
+                    ].join(" ")}
+                  >
+                    {isBest && laps.length > 1
+                      ? "🏆"
+                      : isWorst
+                        ? "🐢"
+                        : `#${l.n}`}
                   </span>
-                  <span className={["text-[13px] font-mono", dark ? "text-slate-200" : "text-indigo-950"].join(" ")}>
-                    {lh > 0 ? `${pad(lh)}:` : ""}{pad(lm)}:{pad(ls)}.{pad(lc)}
+                  <span
+                    className={[
+                      "text-[13px] font-mono",
+                      dark ? "text-slate-200" : "text-indigo-950",
+                    ].join(" ")}
+                  >
+                    {lh > 0 ? `${pad(lh)}:` : ""}
+                    {pad(lm)}:{pad(ls)}.{pad(lc)}
                   </span>
                   <span
                     className={[
                       "text-[12px] font-mono",
-                      isBest && laps.length > 1 ? "text-green-400" : isWorst ? "text-red-400" : dark ? "text-slate-400/45" : "text-indigo-900/45",
+                      isBest && laps.length > 1
+                        ? "text-green-400"
+                        : isWorst
+                          ? "text-red-400"
+                          : dark
+                            ? "text-slate-400/45"
+                            : "text-indigo-900/45",
                     ].join(" ")}
                   >
-                    +{sh > 0 ? `${pad(sh)}:` : ""}{pad(sm)}:{pad(ss)}.{pad(sc)}
+                    +{sh > 0 ? `${pad(sh)}:` : ""}
+                    {pad(sm)}:{pad(ss)}.{pad(sc)}
                   </span>
                 </div>
               );
